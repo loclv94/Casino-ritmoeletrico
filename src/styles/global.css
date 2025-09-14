@@ -33,11 +33,6 @@ body::before {
   pointer-events: none;
 }
 
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
 /* Better mobile typography */
 @media (max-width: 768px) {
   .container {

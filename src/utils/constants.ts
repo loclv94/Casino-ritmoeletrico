@@ -3,7 +3,7 @@ import casino888Logo from "../assets/icons/brand-logos/888-casino.png";
 import bacanaplayLogo from "../assets/icons/brand-logos/bacanaplay-logo.png";
 
 export const LANGUAGE = "pt";
-export const SITE_NAME = "Passeio da Aventura";
+export const SITE_NAME = "Ritmo Eletrico";
 
 export const BRANDS = [
   {
