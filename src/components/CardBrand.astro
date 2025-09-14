@@ -1,0 +1,102 @@
+---
+import trophyIcon from "../assets/icons/trophy.png";
+
+type Props = {
+    name: string;
+    href: string;
+    logo: string;
+    rating: number;
+    votes: number;
+    usps: string[];
+};
+
+const { name, href, logo, rating, votes, usps } = Astro.props;
+---
+
+<!-- Desktop Style -->
+<div class="hidden md:flex rounded-lg p-0 shadow-sm hover:shadow-md transition-shadow w-full h-45 items-center">
+    <div class="flex flex-row items-center w-full relative">
+        <div class="absolute bg-[#1a2956] rounded-xl border-2 border-green-600 z-1">
+            <a href={href} target="_blank" class="block">
+                <img src={logo} alt={name} class={`${name === "888 Casino" ? "m-4 w-37 h-37" : "w-45 h-45"}  object-contain`} />
+            </a>
+        </div>
+        <div class="flex flex-1 bg-white/50 ml-20 pl-30 rounded-2xl border-2 border-white backdrop-blur-xl">
+            <div class="flex-1 flex items-center">
+                <div>
+                    <h3 class="text-xl font-bold mb-2">
+                        <a href={href} target="_blank" rel="nofollow sponsored" class="text-[#1a2956]">{name}</a>
+                    </h3>
+                    <ul class="space-y-2">
+                        {usps.map((usp) => (
+                            <li class="flex gap-2 text-base">
+                                <span class="text-green-500">✓</span>
+                                <span class="text-black">{usp}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+            <div class="p-2">
+                <div class="font-bold text-2xl text-[#1a2956]">{rating}</div>
+                <div class="flex items-center gap-1 mt-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                        <img src={trophyIcon.src} width="20" alt="Trophy" />
+                    ))}
+                </div>
+                <p class="text-sm text-white">{votes} votos</p>
+                <a
+                    href={href}
+                    target="_blank"
+                    rel="nofollow sponsored"
+                    class="inline-block w-full bg-[#1a2956] hover:bg-[#22336e] text-white font-bold py-1 px-6 rounded-lg text-center transition-colors mt-1"
+                >
+                    Obter Bónus
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Style -->
+<div class="md:hidden bg-black/50 backdrop-blur-xl border border-white/30 rounded-2xl p-2 w-full">
+    <div class="space-y-2">
+        <div class="flex justify-between">
+            <!-- Logo -->
+            <a href={href} target="_blank" class="bg-white/30 rounded-xl p-1 border-2 border-green-400 w-20 h-20">
+                <img src={logo} alt={name} class="w-full h-full" />
+            </a>
+        
+            <!-- Rating -->
+            <div class="space-y-1 text-right">
+                <div class="text-2xl font-bold text-green-400">{rating}</div>
+                <div class="flex items-center gap-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                        <img src={trophyIcon.src} width="16" alt="Trophy" />
+                    ))}
+                </div>
+                <p class="text-sm text-white/80">{votes} votos</p>
+            </div>
+        </div>
+        
+        <!-- USPs -->
+        <ul class="space-y-1 w-full">
+            {usps.map((usp) => (
+                <li class="flex items-center gap-2 text-sm text-white/90">
+                    <span class="text-green-400 flex-shrink-0">✓</span>
+                    <span class="text-left text-[12px]">{usp}</span>
+                </li>
+            ))}
+        </ul>
+        
+        <!-- CTA Button -->
+        <a
+            href={href}
+            target="_blank"
+            rel="nofollow sponsored"
+            class="inline-block w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-1 px-8 rounded-xl text-center shadow-lg"
+        >
+            Obter Bónus
+        </a>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+---
+import { BRANDS } from "../utils/constants";
+import CardBrand from "./CardBrand.astro";
+---
+
+<section class="pb-8">
+    <div class="container">
+        <div class="flex flex-col gap-3">
+            {BRANDS.map((brand) => (
+                <div class="w-full">
+                    <CardBrand {...brand} />
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

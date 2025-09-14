@@ -1,0 +1,27 @@
+---
+import { getEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import MainList from "../components/MainList.astro";
+
+// Get the content from the MDX file and render it
+const indexContent = await getEntry("pages", "index");
+if (!indexContent) throw new Error("Index content not found");
+
+const { Content } = await indexContent.render();
+
+// You can access the frontmatter data like this:
+const { title, description } = indexContent.data;
+---
+
+<Layout title={title} description={description}>
+	<main>
+		<Hero />
+		<MainList />
+		<div class="container info-section">
+			<article class="prose max-w-none py-12">
+				<Content />
+			</article>
+		</div>
+	</main>
+</Layout>

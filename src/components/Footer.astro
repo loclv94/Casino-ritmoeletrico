@@ -1,0 +1,74 @@
+---
+import siteLogo from "../assets/icons/logo.png";
+import { SITE_NAME, FOOTER_LINKS } from "../utils/constants";
+---
+
+<footer>
+    <div class="bg-white/20 backdrop-blur-xl border-t-4">
+        <div class="flex flex-col sm:flex-row container py-12 text-white">
+            <div class="links sm:border-r-[1px] pr-[56px] border-gray-200">
+                <h3 class="text-xl font-bold">Quick Links</h3>
+                <ul class="mt-4 space-y-2">
+                    {
+                        FOOTER_LINKS.map((link) => (
+                            <li>
+                                <a href={link.href} class="text-sm">
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+            <div class="sm:pl-[56px] flex-1">
+                <a href="/">
+                    <img
+                        src={siteLogo.src}
+                        width="115"
+                        height="48"
+                        alt={SITE_NAME}
+                    />
+                </a>
+                <p>
+                    Esta plataforma oferece informação especializada sobre
+                    operadores autorizados pelo SRIJ (Serviço de Regulação e
+                    Inspeção de Jogos) em Portugal. Não operamos diretamente
+                    serviços de jogo online.
+                </p>
+                <div class="mt-8">
+                    <h4 class="text-lg font-semibold mb-2">Links Legais</h4>
+                    <ul class="flex flex-wrap gap-4 items-center">
+                        <li>
+                            <a href="https://www.srij.turismodeportugal.pt/" target="_blank" rel="noopener" class="flex items-center bg-white/20 px-4 py-2 rounded-xl">
+                                <img src="/src/assets/icons/legal/sriv.png" alt="SRIJ" class="w-[100px] h-[70px]" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.egba.eu/" target="_blank" rel="noopener" class="flex items-center bg-white/20 px-4 py-2 rounded-xl">
+                                <img src="/src/assets/icons/legal/egba.png" alt="EGBA" class="w-[100px] h-[70px]" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.sicad.pt/" target="_blank" rel="noopener" class="flex items-center bg-white/20 px-4 py-2 rounded-xl">
+                                <img src="/src/assets/icons/legal/sicad.png" alt="SICAD" class="w-[100px] h-[70px]" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.gamcare.org.uk/" target="_blank" rel="noopener" class="flex items-center bg-white/20 px-4 py-2 rounded-xl">
+                                <img src="/src/assets/icons/legal/jogoresponsavel.png" alt="GamCare" class="w-[100px] h-[70px]" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.iaj.pt/" target="_blank" rel="noopener" class="flex items-center bg-white/20 px-4 py-2 rounded-xl">
+                                <img src="/src/assets/icons/legal/iaj.png" alt="IAJ" class="w-[100px] h-[70px]" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <p class="text-sm text-gray-600 mt-6">
+                    All rights reserved. &copy; 2025
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>

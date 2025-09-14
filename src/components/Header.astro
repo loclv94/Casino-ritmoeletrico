@@ -1,0 +1,16 @@
+---
+import siteLogo from "../assets/icons/logo.png";
+import { SITE_NAME } from "../utils/constants";
+---
+
+<header class="border-b border-gray-200">
+    <div class="container py-1 md:py-2 flex justify-center">
+        <a href="/" class="inline-block">
+            <img
+                src={siteLogo.src}
+                alt={SITE_NAME}
+                class="w-40"
+            />
+        </a>
+    </div>
+</header>

@@ -1,0 +1,43 @@
+---
+import Head from "../components/Head.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { LANGUAGE, SITE_NAME } from "../utils/constants";
+import "../styles/global.css";
+
+export interface Props {
+    content: {
+        title: string;
+        description: string;
+        updatedDate: string;
+    };
+}
+
+const { content } = Astro.props;
+const { title, description, updatedDate } = content;
+const pageTitle = title ? `${title} - ${SITE_NAME}` : SITE_NAME;
+---
+
+<!doctype html>
+<html lang={LANGUAGE}>
+    <Head title={pageTitle} description={description} />
+    <body>
+        <Header />
+        <main class="mdx-section container py-12">
+            <div class="py-12">
+                <h1 class="text-5xl font-bold mb-4">{title}</h1>
+                <p class="text-sm text-gray-500">
+                    Last updated: {
+                        updatedDate
+                            ? new Date(updatedDate).toLocaleDateString()
+                            : ""
+                    }
+                </p>
+            </div>
+            <article class="prose max-w-none" style="color:#f8fafc;">
+                <slot />
+            </article>
+        </main>
+        <Footer />
+    </body>
+</html>
