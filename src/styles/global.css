@@ -71,3 +71,7 @@ article.prose h3 {
 .mdx-section h4 {
   color: white;
 }
+
+.mdx-section a {
+  color: yellow;
+}

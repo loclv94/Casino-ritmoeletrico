@@ -13,9 +13,9 @@ export const BRANDS = [
     rating: 4.8,
     votes: 1823,
     usps: [
-      "Certificação SRIJ para máxima confiança",
-      "Transações blindadas com encriptação avançada",
-      "Assistência especializada sempre disponível",
+      "Totalmente licenciado pelo SRIJ",
+      "Levantamentos rápidos e protegidos",
+      "Equipa de suporte em português",
     ],
   },
   {
@@ -23,11 +23,11 @@ export const BRANDS = [
     href: "https://www.888.pt/",
     logo: casino888Logo.src,
     rating: 4.7,
-    votes: 980,
+    votes: 3280,
     usps: [
-      "Certificação SRIJ para máxima confiança",
-      "Transações blindadas com encriptação avançada",
-      "Assistência especializada sempre disponível",
+      "Operador internacional regulamentado em Portugal",
+      "Transações seguras com encriptação avançada",
+      "Apoio ao cliente disponível 24/7",
     ],
   },
   {
@@ -35,11 +35,11 @@ export const BRANDS = [
     href: "https://www.bacanaplay.pt/",
     logo: bacanaplayLogo.src,
     rating: 4.5,
-    votes: 756,
+    votes: 2556,
     usps: [
-      "Certificação SRIJ para máxima confiança",
-      "Transações blindadas com encriptação avançada",
-      "Assistência especializada sempre disponível",
+      "Licença válida do SRIJ",
+      "Depósitos simples e levantamentos fiáveis",
+      "Serviço de apoio especializado",
     ],
   },
 ];
